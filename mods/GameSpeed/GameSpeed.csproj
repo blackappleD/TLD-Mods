@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\local.props" Condition="Exists('..\..\local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>GameSpeed</AssemblyName>
+    <RootNamespace>GameSpeed</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.2.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 游戏安装目录：优先 -p:TLDPath=...，其次仓库根目录 local.props，再次环境变量 TLD_PATH，最后 Steam 默认路径 -->
+    <TLDPath Condition="'$(TLDPath)' == ''">$(TLD_PATH)</TLDPath>
+    <TLDPath Condition="'$(TLDPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\TheLongDark</TLDPath>
+    <MLDir>$(TLDPath)\MelonLoader\net6</MLDir>
+    <Il2CppDir>$(TLDPath)\MelonLoader\Il2CppAssemblies</Il2CppDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MLDir)\MelonLoader.dll" Private="false" />
+    <Reference Include="$(MLDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <!-- 游戏内设置页（可选依赖），需先把 ModSettings.dll 放进游戏 Mods 目录 -->
+    <Reference Include="$(TLDPath)\Mods\ModSettings.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- 编译后自动复制到游戏 Mods 目录 -->
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="Exists('$(TLDPath)\Mods') and '$(SkipModsCopy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TLDPath)\Mods" />
+    <Message Importance="high" Text="已复制到 $(TLDPath)\Mods\$(TargetFileName)" />
+  </Target>
+
+</Project>

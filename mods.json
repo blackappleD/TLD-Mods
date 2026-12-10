@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-11",
+  "game": {
+    "name": "The Long Dark",
+    "steamAppId": 305620,
+    "exe": "tld.exe",
+    "testedVersion": "2.61",
+    "unityVersion": "6000.0.60f1"
+  },
+  "dotnetRuntime": {
+    "name": ".NET 6 运行时 (x64)",
+    "version": "6.0.36",
+    "majorMinor": "6.0",
+    "file": "dotnet-runtime-6.0.36-win-x64.exe",
+    "sha256": "6bdad7bc4c41fe93d4ae7b0312b1d017cfe369d28e7e2e421f5b675f9feefe84",
+    "urls": [
+      "https://builds.dotnet.microsoft.com/dotnet/Runtime/6.0.36/dotnet-runtime-6.0.36-win-x64.exe"
+    ]
+  },
+  "melonLoader": {
+    "name": "MelonLoader",
+    "version": "0.7.2",
+    "file": "MelonLoader.x64.zip",
+    "sha256": "5cedb66dc5595de19fd4dd6b4c178440da293c6d7f511e14bdf0fea407c9a1f7",
+    "proxyDll": "winhttp.dll",
+    "homepage": "https://github.com/LavaGang/MelonLoader",
+    "urls": [
+      "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.2/MelonLoader.x64.zip",
+      "https://cdn.jsdelivr.net/gh/blackappleD/TLD-Mods@main/dist/MelonLoader/0.7.2/MelonLoader.x64.zip"
+    ]
+  },
+  "mods": [
+    {
+      "id": "ModSettings",
+      "name": "ModSettings",
+      "author": "Digitalzombie, zeobviouslyfakeacc",
+      "version": "2.2.6",
+      "description": "游戏内 Mod 设置菜单（选项 → Mod Settings），很多 mod 用它提供设置页。",
+      "file": "ModSettings.dll",
+      "sha256": "2826e471091ab63ad2ea6ff500e4f4ed87825957f7e559058e0a69b534658f29",
+      "homepage": "https://github.com/DigitalzombieTLD/ModSettings",
+      "library": true,
+      "requires": [],
+      "recommends": [],
+      "urls": [
+        "https://github.com/DigitalzombieTLD/ModSettings/releases/download/v2.2.6/ModSettings.dll",
+        "https://cdn.jsdelivr.net/gh/blackappleD/TLD-Mods@main/dist/ModSettings/2.2.6/ModSettings.dll"
+      ]
+    },
+    {
+      "id": "GameSpeed",
+      "name": "GameSpeed 游戏变速",
+      "author": "blackappleD",
+      "version": "1.2.0",
+      "description": "整体游戏变速（世界时间、生存数值、动物、天气一起变），加速/减速多挡位快捷键切换，可在游戏内设置。",
+      "file": "GameSpeed.dll",
+      "sha256": "3963556e2f00d4d1e8b66e942a38d46fbe1d600cc56fee1bb0f7ca7ef12a32e3",
+      "homepage": "https://github.com/blackappleD/TLD-Mods/tree/main/mods/GameSpeed",
+      "library": false,
+      "requires": [],
+      "recommends": ["ModSettings"],
+      "urls": [
+        "https://github.com/blackappleD/TLD-Mods/releases/download/GameSpeed-v1.2.0/GameSpeed.dll",
+        "https://cdn.jsdelivr.net/gh/blackappleD/TLD-Mods@main/dist/GameSpeed/1.2.0/GameSpeed.dll"
+      ]
+    }
+  ]
+}

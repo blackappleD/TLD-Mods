@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+out/
+*.user
+.vs/
+.idea/
+local.props
+# 游戏文件与 MelonLoader 生成的程序集含游戏代码，禁止提交
+Il2CppAssemblies/
