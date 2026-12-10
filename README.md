@@ -40,6 +40,7 @@ GitHub 下载慢时勾选「下载优先使用国内可访问的镜像」，安�
 
 ### 常见问题
 
+- **运行安装器时提示「Windows 已保护你的电脑」**：安装器没有付费代码签名，点「更多信息 → 仍要运行」即可；可对照 Release 页面的 SHA-256 确认文件未被篡改。
 - **装了没反应、没有 MelonLoader 控制台窗口**：确认游戏目录里是 `winhttp.dll` 而不是 `version.dll`；用安装器点「仅安装/修复环境」可以自动修复。
 - **游戏更新后 Mod 失效**：游戏大版本更新可能让 Mod 不兼容，请等待 Mod 更新。
 - **给官方反馈 Bug 前**：请先移除 Mod（删掉 `winhttp.dll` 即可整体停用）确认问题能复现，不要把 Mod 引起的问题报给官方。
@@ -94,6 +95,7 @@ Tested with game 2.61 (Unity 6000.0.60f1), MelonLoader 0.7.2 and ModSettings 2.2
 
 ### Notes
 
+- Windows SmartScreen may warn because the installer is not code-signed: click *More info → Run anyway*, and compare the SHA-256 on the release page if in doubt.
 - Single-player only. Not affiliated with Hinterland. Remove mods before reporting bugs to the developers.
 - `dist/` mirrors MelonLoader (Apache-2.0) and ModSettings (MIT) for users who cannot reach GitHub; all rights belong to their authors.
 - Code in this repository is released under the [MIT License](LICENSE).
